@@ -1,6 +1,6 @@
 from datetime import timedelta
 
-from flask import Blueprint, g, jsonify, redirect, render_template, request, session, url_for
+from flask import Blueprint, current_app, g, jsonify, redirect, render_template, request, session, url_for
 from flask_login import current_user, login_user, logout_user
 from flask_wtf.csrf import generate_csrf
 
@@ -96,7 +96,7 @@ def register():
     raw = issue_token(user, "verify", 24)
     sent, link = send_verification(user, raw)
     payload = {"ok": True, "state": bootstrap(user), "verification_sent": sent, "csrf": generate_csrf()}
-    if not sent:
+    if not sent and current_app.config.get("EXPOSE_DEV_LINKS"):
         payload["dev_verify_link"] = link
     return payload, 201
 
@@ -149,7 +149,7 @@ def forgot():
     if user and user.is_active:
         raw = issue_token(user, "reset", 1)
         sent, link = send_reset(user, raw)
-        if not sent:
+        if not sent and current_app.config.get("EXPOSE_DEV_LINKS"):
             generic["dev_reset_link"] = link
     return generic
 
@@ -164,7 +164,7 @@ def resend_verification():
     raw = issue_token(current_user, "verify", 24)
     sent, link = send_verification(current_user, raw)
     payload = {"ok": True, "sent": sent}
-    if not sent:
+    if not sent and current_app.config.get("EXPOSE_DEV_LINKS"):
         payload["dev_verify_link"] = link
     return payload
 

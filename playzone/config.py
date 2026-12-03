@@ -110,6 +110,9 @@ class Config:
             "MAIL_DEFAULT_SENDER", "no-reply@playzone.local"
         )
         self.MAIL_SUPPRESS_SEND = not bool(self.MAIL_SERVER)
+        # Never leak password-reset / verification links in API responses unless
+        # explicitly enabled for local development.
+        self.EXPOSE_DEV_LINKS = _bool("EXPOSE_DEV_LINKS", False)
 
         self.SOCKETIO_ASYNC_MODE = os.environ.get("SOCKETIO_ASYNC_MODE", "threading")
         self.SOCKETIO_CORS_ORIGINS = _list("SOCKETIO_CORS_ORIGINS") or None

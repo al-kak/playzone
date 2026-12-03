@@ -100,3 +100,30 @@ def test_socketio_cors_defaults_to_same_origin(monkeypatch):
 def test_test_config_keeps_csrf_off():
     assert TestConfig.WTF_CSRF_ENABLED is False
     assert TestConfig.SQLALCHEMY_DATABASE_URI == "sqlite://"
+
+
+def test_dev_links_are_disabled_by_default(monkeypatch):
+    monkeypatch.delenv("EXPOSE_DEV_LINKS", raising=False)
+    assert Config().EXPOSE_DEV_LINKS is False
+    assert ProductionConfig().EXPOSE_DEV_LINKS is False
+
+
+def test_forgot_does_not_leak_reset_link(client, user):
+    response = client.post("/api/v1/auth/forgot", json={"email": "player@example.com"})
+    assert response.status_code == 200
+    assert response.get_json() == {"ok": True}
+
+
+def test_register_does_not_leak_verify_link(client):
+    response = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": "leak@example.com",
+            "username": "leakcheck",
+            "password": "Password123",
+        },
+    )
+    assert response.status_code == 201, response.get_json()
+    body = response.get_json()
+    assert "dev_verify_link" not in body
+    assert body["verification_sent"] is False
