@@ -9,6 +9,8 @@ leaderboards, social features and realtime multiplayer chess.
 > **No mock data.** Every score, rank, friend request, notification and chess
 > move is stored in the database and validated on the server.
 
+**Live site:** https://playzone-o38e.onrender.com
+
 ---
 
 ## Highlights

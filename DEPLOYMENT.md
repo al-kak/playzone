@@ -1,5 +1,8 @@
 # Deploying PLAYZONE
 
+**Current production deployment:** https://playzone-o38e.onrender.com
+(Render web service `playzone` + Render PostgreSQL `playzone-db`, Frankfurt.)
+
 This project is deployment-ready for **Render** (web service) with
 **PostgreSQL**. It also works on Railway, Fly.io, Koyeb or any host that runs
 `gunicorn`.

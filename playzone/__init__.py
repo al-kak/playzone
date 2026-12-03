@@ -171,6 +171,7 @@ def register_hooks(app):
                     "status": "ok" if healthy else "degraded",
                     "database": healthy,
                     "version": app.config.get("ASSET_VERSION"),
+                    "commit": (os.environ.get("RENDER_GIT_COMMIT") or "")[:7],
                 }
             ),
             200 if healthy else 503,
