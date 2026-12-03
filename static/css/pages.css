@@ -1,0 +1,50 @@
+/* Server-rendered pages (legal, contact, admin) — same tokens as main.css. */
+.doc{background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;padding:0}
+.doc-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--bd);background:var(--bg2);position:sticky;top:0;z-index:20}
+.doc-top .logo{padding:0;font-size:20px}
+.doc-nav{display:flex;gap:16px;flex-wrap:wrap;margin-inline-end:auto}
+.doc-nav a{color:var(--tx2);text-decoration:none;font-size:14px;padding:6px 2px;border-bottom:2px solid transparent}
+.doc-nav a:hover{color:var(--tx);border-color:var(--p2)}
+.doc-wrap{width:100%;max-width:960px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,32px);flex:1}
+.doc-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px clamp(16px,4vw,48px);border-top:1px solid var(--bd);color:var(--tx2);font-size:13px}
+.doc-foot a{color:var(--tx2);text-decoration:none}
+.doc h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}
+.doc .sub{color:var(--tx2);margin:0 0 28px;line-height:1.6}
+.doc section{margin:0 0 26px}
+.doc h2{font-size:19px;margin:0 0 8px}
+.doc p,.doc li{color:var(--tx2);line-height:1.7;font-size:15px}
+.doc ul{padding-inline-start:20px;margin:8px 0}
+.doc .card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.doc .muted{color:var(--tx2);font-size:13px}
+.notice{padding:12px 16px;border-radius:12px;margin-bottom:20px;border:1px solid var(--bd);background:var(--bg2)}
+.notice.ok{border-color:rgba(52,211,153,.5);color:var(--ok)}
+.notice.bad{border-color:rgba(248,113,113,.5);color:var(--bad)}
+.doc-form{display:grid;gap:14px;max-width:520px}
+.doc-form label{font-size:14px;color:var(--tx2);display:block;margin-bottom:6px}
+.doc-form input,.doc-form textarea,.doc-form select{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:11px 12px;color:var(--tx);font:inherit}
+.doc-form textarea{min-height:140px;resize:vertical}
+.doc-form input:focus,.doc-form textarea:focus,.doc-form select:focus{outline:0;border-color:var(--c)}
+.doc-err{color:var(--bad);font-size:13px;min-height:16px}
+.doc-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--chip);border:1px solid var(--bd);font-size:12px;color:var(--tx2)}
+.badge.ok{color:var(--ok);border-color:rgba(52,211,153,.4)}
+.badge.bad{color:var(--bad);border-color:rgba(248,113,113,.4)}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+table.tbl th,table.tbl td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+table.tbl th{color:var(--tx2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+table.tbl tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg2)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.stat-grid .card{margin:0;padding:14px}
+.stat-grid small{color:var(--tx2);display:block;font-size:12px;margin-bottom:4px}
+.stat-grid strong{font-size:24px}
+.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.admin-nav a{padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--bg2);text-decoration:none;font-size:14px;color:var(--tx2)}
+.admin-nav a.on,.admin-nav a:hover{color:#fff;background:var(--p);border-color:var(--p)}
+.pager{display:flex;gap:8px;align-items:center;margin-top:16px}
+.pager a,.pager span{padding:6px 12px;border:1px solid var(--bd);border-radius:8px;text-decoration:none;font-size:13px;color:var(--tx2)}
+.qa{border-bottom:1px solid var(--bd);padding:16px 0}
+.qa:last-child{border-bottom:0}
+.qa h3{margin:0 0 6px;font-size:16px}
+.qa p{margin:0}
+@media(max-width:640px){.doc-top{gap:10px}.doc-nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}}

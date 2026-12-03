@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<form class="doc-actions" method="get" action="{{ url_for('views.admin_users') }}" style="margin-bottom:18px">
+  <input name="q" value="{{ q }}" placeholder="{{ t('admin_search') }}" aria-label="{{ t('admin_search') }}"
+         style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;color:var(--tx);font:inherit">
+  <select name="status" aria-label="{{ t('admin_status') }}" style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;color:var(--tx)">
+    <option value="">{{ t('admin_all') }}</option>
+    {% for value in ['active','suspended','deleted'] %}
+      <option value="{{ value }}" {{ 'selected' if status == value }}>{{ value }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn sec sm" type="submit">{{ t('admin_search') }}</button>
+</form>
+
+<div class="table-wrap">
+<table class="tbl">
+  <thead><tr>
+    <th>{{ t('player') }}</th><th>{{ t('email') }}</th><th>{{ t('admin_role') }}</th>
+    <th>{{ t('admin_status') }}</th><th>{{ t('points') }}</th><th>{{ t('games') }}</th><th>{{ t('admin_actions') }}</th>
+  </tr></thead>
+  <tbody>
+  {% for user in pagination.items %}
+    <tr>
+      <td>{{ user.username }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.role }}</td>
+      <td><span class="badge {{ 'ok' if user.status == 'active' else 'bad' }}">{{ user.status }}</span></td>
+      <td>{{ user.points }}</td>
+      <td>{{ user.games_played }}</td>
+      <td>
+        <form method="post" action="{{ url_for('views.admin_user_status', user_id=user.id) }}" style="display:flex;gap:6px;flex-wrap:wrap">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% if user.status == 'active' %}
+            <button class="btn sec sm" name="action" value="suspend" {{ 'disabled' if user.is_admin }}>{{ t('admin_suspend') }}</button>
+          {% else %}
+            <button class="btn sec sm" name="action" value="activate">{{ t('admin_activate') }}</button>
+          {% endif %}
+          {% if user.is_admin %}
+            <button class="btn sec sm" name="action" value="demote" {{ 'disabled' if user.id == current_user.id }}>{{ t('admin_demote') }}</button>
+          {% else %}
+            <button class="btn sec sm" name="action" value="promote">{{ t('admin_promote') }}</button>
+          {% endif %}
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">{{ t('admin_none') }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<div class="pager">
+  {% if pagination.has_prev %}<a href="{{ url_for('views.admin_users', page=pagination.prev_num, q=q, status=status) }}">←</a>{% endif %}
+  <span>{{ pagination.page }} / {{ pagination.pages or 1 }}</span>
+  {% if pagination.has_next %}<a href="{{ url_for('views.admin_users', page=pagination.next_num, q=q, status=status) }}">→</a>{% endif %}
+</div>
+{% endblock %}

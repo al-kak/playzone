@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('admin_title') }}</h1>
+<p class="sub">{{ t('admin_lead') }}</p>
+<nav class="admin-nav">
+  <a href="{{ url_for('views.admin_home') }}" class="{{ 'on' if request.endpoint == 'views.admin_home' }}">{{ t('admin_dashboard') }}</a>
+  <a href="{{ url_for('views.admin_users') }}" class="{{ 'on' if request.endpoint == 'views.admin_users' }}">{{ t('admin_users') }}</a>
+  <a href="{{ url_for('views.admin_questions') }}" class="{{ 'on' if request.endpoint == 'views.admin_questions' }}">{{ t('admin_questions') }}</a>
+  <a href="{{ url_for('views.admin_reports') }}" class="{{ 'on' if request.endpoint == 'views.admin_reports' }}">{{ t('admin_reports') }}</a>
+  <a href="{{ url_for('views.admin_leaderboard') }}" class="{{ 'on' if request.endpoint == 'views.admin_leaderboard' }}">{{ t('admin_leaderboard') }}</a>
+</nav>
+{% block admin %}{% endblock %}
+{% endblock %}

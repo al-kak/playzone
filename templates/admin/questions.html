@@ -1,0 +1,82 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<nav class="admin-nav">
+  {% for code in ['en','fr','ar'] %}
+    <a href="{{ url_for('views.admin_questions', locale=code) }}" class="{{ 'on' if locale == code }}">{{ code|upper }}</a>
+  {% endfor %}
+</nav>
+
+<div class="card">
+  <h2 style="margin-top:0">{{ t('admin_add_question') }}</h2>
+  <form class="doc-form" method="post" action="{{ url_for('views.admin_question_add') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="locale" value="{{ locale }}">
+    <div>
+      <label for="prompt">{{ t('admin_prompt') }}</label>
+      <input id="prompt" name="prompt" maxlength="300" required>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      {% for i in range(1, 5) %}
+        <div>
+          <label for="option{{ i }}">{{ t('admin_option') }} {{ i }}</label>
+          <input id="option{{ i }}" name="option{{ i }}" maxlength="120" required>
+        </div>
+      {% endfor %}
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+      <div>
+        <label for="answer">{{ t('admin_answer') }}</label>
+        <select id="answer" name="answer">
+          {% for i in range(4) %}<option value="{{ i }}">{{ i + 1 }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="difficulty">{{ t('admin_difficulty') }}</label>
+        <select id="difficulty" name="difficulty">
+          {% for i in range(1, 4) %}<option value="{{ i }}">{{ t('d' ~ i) }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="category">{{ t('admin_category') }}</label>
+        <input id="category" name="category" value="general" maxlength="24">
+      </div>
+    </div>
+    <div>
+      <label for="explanation">{{ t('admin_explanation') }}</label>
+      <input id="explanation" name="explanation" maxlength="400">
+    </div>
+    <button class="btn pri" type="submit">{{ t('admin_add') }}</button>
+  </form>
+</div>
+
+<div class="table-wrap">
+<table class="tbl">
+  <thead><tr><th>ID</th><th>{{ t('admin_prompt') }}</th><th>{{ t('admin_answer') }}</th><th>{{ t('admin_difficulty') }}</th><th>{{ t('admin_category') }}</th><th></th></tr></thead>
+  <tbody>
+  {% for question in pagination.items %}
+    <tr>
+      <td>{{ question.id }}</td>
+      <td>{{ question.prompt }}</td>
+      <td>{{ question.options[question.answer] }}</td>
+      <td>{{ question.difficulty }}</td>
+      <td>{{ question.category }}</td>
+      <td>
+        <form method="post" action="{{ url_for('views.admin_question_delete', question_id=question.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn sec sm" type="submit">{{ t('admin_delete') }}</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">{{ t('admin_none') }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<div class="pager">
+  {% if pagination.has_prev %}<a href="{{ url_for('views.admin_questions', page=pagination.prev_num, locale=locale) }}">←</a>{% endif %}
+  <span>{{ pagination.page }} / {{ pagination.pages or 1 }}</span>
+  {% if pagination.has_next %}<a href="{{ url_for('views.admin_questions', page=pagination.next_num, locale=locale) }}">→</a>{% endif %}
+</div>
+{% endblock %}

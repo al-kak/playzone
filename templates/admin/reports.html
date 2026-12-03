@@ -1,0 +1,39 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<nav class="admin-nav">
+  {% for value in ['open','resolved','all'] %}
+    <a href="{{ url_for('views.admin_reports', status=value) }}" class="{{ 'on' if status == value }}">{{ t('admin_' ~ value) }}</a>
+  {% endfor %}
+</nav>
+
+<div class="table-wrap">
+<table class="tbl">
+  <thead><tr>
+    <th>ID</th><th>{{ t('admin_reporter') }}</th><th>{{ t('admin_target') }}</th>
+    <th>{{ t('admin_reason') }}</th><th>{{ t('admin_created') }}</th><th>{{ t('admin_status') }}</th><th></th>
+  </tr></thead>
+  <tbody>
+  {% for report in reports %}
+    <tr>
+      <td>{{ report.id }}</td>
+      <td>{{ reporters.get(report.reporter_id, '?') }}</td>
+      <td>{{ report.target_type }}: {{ report.target_id }}</td>
+      <td>{{ report.reason }}<br><span class="muted">{{ report.details }}</span></td>
+      <td>{{ report.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td><span class="badge {{ 'ok' if report.status == 'resolved' else 'bad' }}">{{ report.status }}</span></td>
+      <td>
+        {% if report.status == 'open' %}
+        <form method="post" action="{{ url_for('views.admin_report_resolve', report_id=report.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn sec sm" type="submit">{{ t('admin_resolve') }}</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">{{ t('admin_none') }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

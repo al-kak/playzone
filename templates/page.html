@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ boot.locale }}" dir="{{ 'rtl' if boot.locale == 'ar' else 'ltr' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="csrf-token" content="{{ boot.csrf }}">
+<meta name="theme-color" content="#0B0D14">
+<title>PLAYZONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', v=config.ASSET_VERSION, filename='css/main.css') }}">
+</head>
+<body data-page="{{ page }}" data-gid="{{ gid }}" data-theme="dark">
+<div id="root"><div class="load">PLAYZONE</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<noscript><div class="load">PLAYZONE needs JavaScript enabled.</div></noscript>
+<script id="pz-boot" type="application/json">{{ boot|tojson }}</script>
+<script src="{{ url_for('static', v=config.ASSET_VERSION, filename='js/vendor/socket.io.min.js') }}"></script>
+<script src="{{ url_for('static', v=config.ASSET_VERSION, filename='js/rng.js') }}"></script>
+<script src="{{ url_for('static', v=config.ASSET_VERSION, filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', v=config.ASSET_VERSION, filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', v=config.ASSET_VERSION, filename='js/games/quiz.js') }}"></script>
+<script src="{{ url_for('static', v=config.ASSET_VERSION, filename='js/games/memory.js') }}"></script>
+<script src="{{ url_for('static', v=config.ASSET_VERSION, filename='js/games/2048.js') }}"></script>
+<script src="{{ url_for('static', v=config.ASSET_VERSION, filename='js/games/chess.js') }}"></script>
+<script src="{{ url_for('static', v=config.ASSET_VERSION, filename='js/games/word-puzzle.js') }}"></script>
+<script src="{{ url_for('static', v=config.ASSET_VERSION, filename='js/multiplayer.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', function(){ PZ.start(); });</script>
+</body>
+</html>

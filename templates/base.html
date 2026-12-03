@@ -1,0 +1,49 @@
+{% set b = boot|default(none) %}
+{% set locale = b.locale if b else 'en' %}
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ 'rtl' if locale == 'ar' else 'ltr' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="csrf-token" content="{{ b.csrf if b else '' }}">
+<title>PLAYZONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', v=config.ASSET_VERSION, filename='css/main.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', v=config.ASSET_VERSION, filename='css/pages.css') }}">
+</head>
+<body class="doc" data-theme="dark">
+<header class="doc-top">
+  <a class="logo" href="{{ url_for('views.home') }}">PLAYZONE</a>
+  <nav class="doc-nav" aria-label="Main">
+    <a href="{{ url_for('views.explore') }}">{{ t('nav_explore') }}</a>
+    <a href="{{ url_for('views.leaderboard_page') }}">{{ t('nav_lb') }}</a>
+    <a href="{{ url_for('views.help_page') }}">{{ t('help_title') }}</a>
+    <a href="{{ url_for('views.contact') }}">{{ t('contact_title') }}</a>
+  </nav>
+  <a class="btn sec sm" href="{{ url_for('views.home') }}">{{ t('back_home') }}</a>
+</header>
+<main class="doc-wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="notice {{ category }}" role="status">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+</main>
+<footer class="doc-foot">
+  <span>© 2026 PLAYZONE</span>
+  <span><a href="{{ url_for('views.privacy') }}">{{ t('privacy_title') }}</a> · <a href="{{ url_for('views.terms') }}">{{ t('terms_title') }}</a></span>
+</footer>
+<script>
+  (function(){
+    var t = document.cookie.match(/(?:^|; )pz_lang=([^;]+)/);
+    if (t && ['en','fr','ar'].indexOf(t[1]) > -1) {
+      document.documentElement.lang = t[1];
+      document.documentElement.dir = t[1] === 'ar' ? 'rtl' : 'ltr';
+    }
+  })();
+</script>
+</body>
+</html>

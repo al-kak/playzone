@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card" style="text-align:center;padding:48px 24px">
+  <div style="font-size:44px;margin-bottom:12px">{{ '✓' if ok else '!' }}</div>
+  <h1>{{ t('verify_ok_title' if ok else 'verify_bad_title') }}</h1>
+  <p class="sub">{{ t(message_key) }}</p>
+  <div class="doc-actions" style="justify-content:center">
+    <a class="btn pri" href="{{ url_for('views.login') }}">{{ t('login') }}</a>
+    <a class="btn sec" href="{{ url_for('views.home') }}">{{ t('back_home') }}</a>
+  </div>
+</section>
+{% endblock %}

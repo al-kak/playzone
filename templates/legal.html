@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block body %}
+{% if page == 'about' %}
+  <h1>{{ t('about_title') }}</h1>
+  <p class="sub">{{ t('about_lead') }}</p>
+  <section class="card"><h2>{{ t('about_s1t') }}</h2><p>{{ t('about_p1') }}</p></section>
+  <section class="card"><h2>{{ t('about_s2t') }}</h2><p>{{ t('about_p2') }}</p></section>
+  <section class="card"><h2>{{ t('about_s3t') }}</h2><p>{{ t('about_p3') }}</p></section>
+  <div class="doc-actions">
+    <a class="btn pri" href="{{ url_for('views.explore') }}">{{ t('explore_btn') }}</a>
+    <a class="btn sec" href="{{ url_for('views.contact') }}">{{ t('contact_title') }}</a>
+  </div>
+
+{% elif page == 'help' %}
+  <h1>{{ t('help_title') }}</h1>
+  <p class="sub">{{ t('help_lead') }}</p>
+  <div class="card">
+    {% for i in range(1, 7) %}
+      <div class="qa">
+        <h3>{{ t('faq%dq' % i) }}</h3>
+        <p>{{ t('faq%da' % i) }}</p>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="doc-actions">
+    <a class="btn pri" href="{{ url_for('views.contact') }}">{{ t('contact_title') }}</a>
+    <a class="btn sec" href="{{ url_for('views.explore') }}">{{ t('nav_explore') }}</a>
+  </div>
+
+{% elif page == 'privacy' %}
+  <h1>{{ t('privacy_title') }}</h1>
+  <p class="sub">{{ t('privacy_lead') }}</p>
+  {% for i in range(1, 6) %}
+    <section class="card">
+      <h2>{{ t('privacy_s%dt' % i) }}</h2>
+      <p>{{ t('privacy_s%db' % i) }}</p>
+    </section>
+  {% endfor %}
+  <p class="muted">{{ t('legal_updated') }}: {{ config.LEGAL_UPDATED }} · {{ config.CONTACT_EMAIL }}</p>
+
+{% elif page == 'terms' %}
+  <h1>{{ t('terms_title') }}</h1>
+  <p class="sub">{{ t('terms_lead') }}</p>
+  {% for i in range(1, 6) %}
+    <section class="card">
+      <h2>{{ t('terms_s%dt' % i) }}</h2>
+      <p>{{ t('terms_s%db' % i) }}</p>
+    </section>
+  {% endfor %}
+  <p class="muted">{{ t('legal_updated') }}: {{ config.LEGAL_UPDATED }} · {{ config.COMPANY_NAME }} · {{ config.JURISDICTION }}</p>
+{% endif %}
+{% endblock %}

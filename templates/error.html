@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card" style="text-align:center;padding:48px 24px">
+  <p class="muted" style="font-size:13px;letter-spacing:.12em">{{ code }}</p>
+  <h1>{{ t(title_key) }}</h1>
+  <p class="sub">{{ t(text_key) }}</p>
+  <div class="doc-actions" style="justify-content:center">
+    <a class="btn pri" href="{{ url_for('views.home') }}">{{ t('back_home') }}</a>
+    <a class="btn sec" href="{{ url_for('views.explore') }}">{{ t('nav_explore') }}</a>
+  </div>
+</section>
+{% endblock %}
